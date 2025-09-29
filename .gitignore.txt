@@ -1,0 +1,77 @@
+# --- STM32CubeIDE / Eclipse ---
+# Build outputs
+Debug/
+Release/
+build/
+*.o
+*.obj
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.srec
+
+# IDE metadata (user-specific)
+.settings/
+.metadata/
+*.launch
+*.log
+*.bak
+*.tmp
+*.swp
+
+# CubeMX generated backup files
+*.ioc-backup*
+*.bak*
+
+# --- Generated CMSIS / HAL files ---
+# (keep if you modify them manually; otherwise they can be regenerated)
+Drivers/CMSIS/Documentation/
+Drivers/CMSIS/RTOS/
+Middlewares/Third_Party/
+
+# --- System files ---
+.DS_Store
+Thumbs.db
+
+# --- Proteus ---
+# Ignore simulation outputs / autosave
+*.pdsbak
+*.pd~bak
+*.pdsprj.~lock
+*.pdsprj.~lockfile
+*.pdsprj.~tmp
+*.tmp
+*.err
+*.log
+
+# Generated netlists & outputs
+*.pdsnet
+*.pdsprj.~
+*.idx
+*.pdslock
+*.bak~
+
+# If you only want to keep the main Proteus project/schematic/board files:
+# Keep: .pdsprj, .dsn, .lyt
+# Ignore: anything else (sim data, backups, caches)
+
+# --- OS-specific ---
+# macOS
+.DS_Store
+.AppleDouble
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# --- Git ---
+# Ignore personal notes or test code
+*.user
+*.workspace
+*.tags
