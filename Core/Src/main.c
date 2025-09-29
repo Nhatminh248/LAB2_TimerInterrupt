@@ -254,13 +254,16 @@ void update7SEG(int index)
     }
 }
 
+static int tick = 100;
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
 	if (htim->Instance == TIM2)
-	    {
-			update7SEG(index_led);
-			index_led++;
-			if (index_led >= MAX_LED) index_led = 0;
+	{
+	    if (--tick <= 0) {
+	        tick = 100;
+	        update7SEG(index_led);
+	        index_led = (index_led + 1) % MAX_LED;
 	    }
+	}
 }
 
 /* USER CODE END 4 */
