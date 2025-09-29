@@ -231,63 +231,38 @@ static int current_digit = 1;
 
 static int current_time = 1;
 static int dot_counter = 100;
-void ex2() {
-	HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, SET);
-	HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, SET);
-	HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, SET);
-	HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, SET);
 
-	if (--dot_counter <= 0) {
-		HAL_GPIO_TogglePin(DOT_GPIO_Port, DOT_Pin);
-		dot_counter = 100;
-	}
+#define MAX_LED 4
+int led_buffer[MAX_LED] = {1, 2, 3, 4};
+int index_led = 0;
 
-	switch (current_time) {
-	case 1:
-	    display7SEG(1);
-	    HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, RESET);
-	    if (--counter <= 0) {
-	        counter = 50;
-	        current_time = 2;
-	    }
-	    break;
+void update7SEG(int index)
+{
+    HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, SET);
+    HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, SET);
+    HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, SET);
+    HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, SET);
 
-	case 2:
-	    display7SEG(2);
-	    HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, RESET);
-	    if (--counter <= 0) {
-	        counter = 50;
-	        current_time = 3;
-	    }
-	    break;
+    display7SEG(led_buffer[index]);
 
-	case 3:
-	    display7SEG(3);
-	    HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, RESET);
-	    if (--counter <= 0) {
-	        counter = 50;
-	        current_time = 4;
-	    }
-	    break;
-	case 4:
-	    display7SEG(0);
-	    HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, RESET);
-	    if (--counter <= 0) {
-	        counter = 50;
-	        current_time = 1;
-	    }
-	    break;
-	}
-
+    switch(index) {
+        case 0: HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, RESET); break;
+        case 1: HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, RESET); break;
+        case 2: HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, RESET); break;
+        case 3: HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, RESET); break;
+        default: break;
+    }
 }
-
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
 	if (htim->Instance == TIM2)
 	    {
-	        ex2();
+			update7SEG(index_led);
+			index_led++;
+			if (index_led >= MAX_LED) index_led = 0;
 	    }
 }
+
 /* USER CODE END 4 */
 
 /**
