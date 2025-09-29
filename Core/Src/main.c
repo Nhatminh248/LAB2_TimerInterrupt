@@ -229,29 +229,63 @@ static void MX_GPIO_Init(void)
 static int counter = 50;
 static int current_digit = 1;
 
-void ex1() {
-	if (--counter <= 0) {
-		counter = 50;
-		current_digit = (current_digit == 1) ? 2 : 1;
-	}
-
+static int current_time = 1;
+static int dot_counter = 100;
+void ex2() {
 	HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, SET);
 	HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, SET);
+	HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, SET);
+	HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, SET);
 
-	if (current_digit == 1) {
-		display7SEG(current_digit);
-		HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, RESET);
-	} else {
-		display7SEG(current_digit);
-		HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, RESET);
+	if (--dot_counter <= 0) {
+		HAL_GPIO_TogglePin(DOT_GPIO_Port, DOT_Pin);
+		dot_counter = 100;
 	}
+
+	switch (current_time) {
+	case 1:
+	    display7SEG(1);
+	    HAL_GPIO_WritePin(EN0_GPIO_Port, EN0_Pin, RESET);
+	    if (--counter <= 0) {
+	        counter = 50;
+	        current_time = 2;
+	    }
+	    break;
+
+	case 2:
+	    display7SEG(2);
+	    HAL_GPIO_WritePin(EN1_GPIO_Port, EN1_Pin, RESET);
+	    if (--counter <= 0) {
+	        counter = 50;
+	        current_time = 3;
+	    }
+	    break;
+
+	case 3:
+	    display7SEG(3);
+	    HAL_GPIO_WritePin(EN2_GPIO_Port, EN2_Pin, RESET);
+	    if (--counter <= 0) {
+	        counter = 50;
+	        current_time = 4;
+	    }
+	    break;
+	case 4:
+	    display7SEG(0);
+	    HAL_GPIO_WritePin(EN3_GPIO_Port, EN3_Pin, RESET);
+	    if (--counter <= 0) {
+	        counter = 50;
+	        current_time = 1;
+	    }
+	    break;
+	}
+
 }
 
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
 	if (htim->Instance == TIM2)
 	    {
-	        ex1();
+	        ex2();
 	    }
 }
 /* USER CODE END 4 */
